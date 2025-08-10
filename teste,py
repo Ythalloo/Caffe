@@ -1,0 +1,90 @@
+# Listas 
+produtos = []
+pedidos = []
+clientes = []
+
+
+# Produtos
+
+def cadastrar_produto():
+    nome = input("Nome do produto: ").strip()
+    while True:
+        try:
+            preco = float(input("Preço do produto: R$").replace(',', '.'))
+            break
+        except ValueError:
+            print("Preço inválido. Digite um número.")
+    produto = {"nome": nome, "preco": preco}
+    produtos.append(produto)
+    print("Produto cadastrado com sucesso!")
+
+def listar_produtos():
+    print("\n=== Lista de Produtos ===")
+    if not produtos:
+        print("Nenhum produto cadastrado.")
+    else:
+        for i, p in enumerate(produtos, start=1):
+            print(f"{i}. Nome: {p['nome']} | Preço: R${p['preco']:.2f}")
+
+
+# Pedidos
+
+def realizar_pedido():
+    descricao = input("Descrição do pedido: ").strip()
+    while True:
+        try:
+            valor = float(input("Valor do pedido: R$").replace(',', '.'))
+            break
+        except ValueError:
+            print("Valor inválido. Digite um número.")
+    pedido = {"descricao": descricao, "valor": valor}
+    pedidos.append(pedido)
+    print("Pedido realizado com sucesso!")
+
+def ver_pedidos():
+    print("\n=== Lista de Pedidos ===")
+    if not pedidos:
+        print("Nenhum pedido realizado.")
+    else:
+        for i, p in enumerate(pedidos, start=1):
+            print(f"{i}. Descrição: {p['descricao']} | Valor: R${p['valor']:.2f}")
+
+# Clientes
+
+def cadastrar_cliente():
+    nome = input("Nome do cliente: ").strip()
+    cpf = input("CPF: ").strip()
+    cliente = {"nome": nome, "cpf": cpf}
+    clientes.append(cliente)
+    print("Cliente cadastrado com sucesso!")
+
+
+def menu():
+    while True:
+        print("\n=== MENU ===")
+        print("1 - Cadastrar produto")
+        print("2 - Listar produtos")
+        print("3 - Realizar pedido")
+        print("4 - Ver pedidos")
+        print("5 - Cadastrar cliente")
+        print("6 - Sair")
+        opcao = input("Escolha uma opção: ")
+
+        if opcao == "1":
+            cadastrar_produto()
+        elif opcao == "2":
+            listar_produtos()
+        elif opcao == "3":
+            realizar_pedido()
+        elif opcao == "4":
+            ver_pedidos()
+        elif opcao == "5":
+            cadastrar_cliente()
+        elif opcao == "6":
+            print("Saindo do programa.")
+            break
+        else:
+            print("Opção inválida. Tente novamente.")
+
+
+menu()
